@@ -1,30 +1,50 @@
-// script.js — calculator logic (vanilla JavaScript)
-// Manages calculator state, updates the UI, and handles input
-// from both on-screen buttons and the keyboard.
-// State variables:
-// - display: the string currently shown on the calculator screen
-// - previousValue: stored numeric value used for pending binary operations
-// - operator: pending operator (e.g. "+", "-", "×", "÷")
-// - waitingForOperand: when true the next number input replaces the display
+/*
+  Calculator (Vanilla JS)
+
+  Bonus Features:
+  - Full keyboard input support
+  - Backspace functionality
+  - Percentage and exponent calculations
+*/
+
+/* =========================
+   State (calculator memory)
+   ========================= */
+
+// Stores the value currently shown on the calculator screen
 let display = "";
+
+// Stores the previous number before an operator is applied
 let previousValue = null;
+
+// Stores the selected operator (+, -, ×, ÷, %, ^)
 let operator = null;
+
+// Tracks whether the calculator is waiting for the next number input
 let waitingForOperand = false;
+
+/* =========================
+   DOM elements
+   ========================= */
 
 const displayEl = document.getElementById("display");
 const equalsBtn = document.getElementById("equalsBtn");
 const clearBtn = document.getElementById("clearBtn");
 const backspaceBtn = document.getElementById("backspaceBtn");
 
-// Sync the internal `display` string to the visible DOM element.
+/* =========================
+   Helper: update UI display
+   ========================= */
+
 function render() {
   displayEl.textContent = display;
 }
 
-// Handle numeric input (0-9).
-// `num` is a single-character string representing the digit pressed.
-// If `waitingForOperand` is true, this digit replaces the display;
-// otherwise the digit is appended to the current display value.
+/* =========================
+   Input handlers
+   ========================= */
+
+// Handles number button clicks
 function handleNumber(num) {
   if (waitingForOperand) {
     display = num;
@@ -35,8 +55,7 @@ function handleNumber(num) {
   render();
 }
 
-// Insert a decimal point into the display.
-// Ensures only one decimal point exists and handles empty-display cases.
+// Handles decimal input (prevents multiple decimals)
 function handleDecimal() {
   if (waitingForOperand) {
     display = "0.";
@@ -47,29 +66,31 @@ function handleDecimal() {
   render();
 }
 
-// Execute a binary operation between `firstValue` and `secondValue`.
-// Supports addition, subtraction, multiplication, division, modulus and power.
+// Performs the calculation based on the operator
 function performCalculation(firstValue, secondValue, op) {
   switch (op) {
-    case "+": return firstValue + secondValue;
-    case "-": return firstValue - secondValue;
-    case "×": return firstValue * secondValue;
-    case "÷": return firstValue / secondValue;
-    case "%": return firstValue % secondValue;
-    case "^": return Math.pow(firstValue, secondValue);
-    default:  return secondValue;
+    case "+":
+      return firstValue + secondValue;
+    case "-":
+      return firstValue - secondValue;
+    case "×":
+      return firstValue * secondValue;
+    case "÷":
+      return firstValue / secondValue;
+    case "%":
+      return firstValue % secondValue;
+    case "^":
+      return Math.pow(firstValue, secondValue);
+    default:
+      return secondValue;
   }
 }
 
-// Handle operator input (+, -, ×, ÷, etc.).
-// If there is a pending operator, compute the intermediate result first,
-// otherwise store the current display value as `previousValue`.
-// After handling, set `waitingForOperand` so the next numeric input
-// will replace the display instead of appending.
+// Handles operator button clicks (+, -, ×, ÷, %, ^)
 function handleOperator(nextOperator) {
   const inputValue = parseFloat(display);
 
-  // If the current display doesn't parse to a number, ignore operator input.
+  // If display is empty and user presses an operator, do nothing
   if (Number.isNaN(inputValue)) return;
 
   if (previousValue === null) {
@@ -77,31 +98,36 @@ function handleOperator(nextOperator) {
   } else if (operator) {
     const currentValue = previousValue || 0;
     const newValue = performCalculation(currentValue, inputValue, operator);
+
     display = String(newValue);
     previousValue = newValue;
   }
 
+  // Next number should replace display instead of appending
   waitingForOperand = true;
   operator = nextOperator;
+
   render();
 }
 
-// Evaluate the pending operation (if any) and show the result.
-// Clears the stored `previousValue` and `operator` after computing.
+// Computes the final result when "=" is pressed
 function handleEquals() {
   const inputValue = parseFloat(display);
 
   if (previousValue !== null && operator && !Number.isNaN(inputValue)) {
     const newValue = performCalculation(previousValue, inputValue, operator);
+
     display = String(newValue);
     previousValue = null;
     operator = null;
+
+    // After equals, next number input should start fresh
     waitingForOperand = true;
     render();
   }
 }
 
-// Reset the calculator to its initial empty state and update the display.
+// Clears all state and resets calculator
 function handleClear() {
   display = "";
   previousValue = null;
@@ -110,8 +136,7 @@ function handleClear() {
   render();
 }
 
-// Remove the last character from the display (backspace).
-// No-op if we're waiting for the next operand (prevents editing result)
+// Removes the last character from display (like phone calculators)
 function handleBackspace() {
   if (!waitingForOperand) {
     display = display.slice(0, -1);
@@ -119,7 +144,10 @@ function handleBackspace() {
   }
 }
 
-// Wire calculator buttons to their handlers using data attributes
+/* =========================
+   Button wiring
+   ========================= */
+
 document.querySelectorAll("[data-number]").forEach((btn) => {
   btn.addEventListener("click", () => handleNumber(btn.dataset.number));
 });
@@ -136,11 +164,12 @@ equalsBtn.addEventListener("click", handleEquals);
 clearBtn.addEventListener("click", handleClear);
 backspaceBtn.addEventListener("click", handleBackspace);
 
-// Keyboard support: map key presses to calculator actions.
-// Note: this listener prevents the default browser behavior for handled keys
-// so keypresses don't trigger scrolling or form submission while using the
-// calculator via keyboard.
+/* =========================
+   Keyboard support
+   ========================= */
+
 window.addEventListener("keydown", (e) => {
+  // Prevent page scrolling when pressing keys like space / arrows (safe for this app)
   e.preventDefault();
 
   if (e.key >= "0" && e.key <= "9") {
@@ -168,5 +197,8 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// Render initial display when the script loads.
+/* =========================
+   Initial render
+   ========================= */
+
 render();

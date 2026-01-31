@@ -1,14 +1,37 @@
-/* Base */
-* { box-sizing: border-box; }
-html, body { height: 100%; }
+/* 
+  Dark-themed calculator UI inspired by modern mobile calculators.
+  Includes accessibility helpers and responsive scaling for small screens.
+*/
+
+/* Base reset */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-    Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Utility: hides content visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Page center layout */
 .page {
   width: 100vw;
   height: 100vh;
@@ -18,6 +41,7 @@ body {
   background: #ffffff;
 }
 
+/* Calculator shell */
 .calculator {
   position: relative;
   width: 400px;
@@ -39,39 +63,61 @@ body {
   height: 70px;
   border-radius: 20px;
   background: #3a3f77;
-  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   padding: 0 24px;
+
   display: flex;
   align-items: center;
   justify-content: flex-end;
+
   font-size: 32px;
   color: #fff;
+
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+
   user-select: none;
 }
 
-/* Buttons (shared) */
+/* Buttons: shared styles */
 .btn {
   position: absolute;
   left: var(--x);
   top: var(--y);
+
   width: 65px;
   height: 45px;
+
   border: none;
   border-radius: 35px;
-  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
   cursor: pointer;
   transition: transform 120ms ease, filter 120ms ease;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   user-select: none;
 }
 
-.btn:hover { filter: brightness(1.1); }
-.btn:active { transform: scale(0.95); }
+/* Hover & active feedback for UI quality */
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Improve keyboard navigation visibility */
+.btn:focus-visible {
+  outline: 3px solid rgba(79, 156, 255, 0.8);
+  outline-offset: 2px;
+}
 
 /* Number buttons */
 .num {
@@ -80,27 +126,32 @@ body {
   font-size: 24px;
 }
 
-/* Icon button */
-.icon { padding: 0; }
+/* Backspace icon button */
+.icon {
+  padding: 0;
+}
+
 .backspace-icon {
   font-size: 24px;
   color: #fff;
   line-height: 1;
 }
 
-/* Operator buttons */
+/* Operator buttons (right side) */
 .op {
   width: 45px;
   height: 45px;
   border-radius: 999px;
-  background: #F49D1A;
+  background: #f49d1a;
   color: #fff;
   font-size: 32px;
 }
 
-.op.small { font-size: 24px; }
+.op.small {
+  font-size: 24px;
+}
 
-/* Equals */
+/* Equals button */
 .eq {
   width: 45px;
   height: 45px;
@@ -108,4 +159,20 @@ body {
   background: #b2b2b2;
   color: #000;
   font-size: 28px;
+}
+
+/* 
+  Responsiveness:
+  Scales the calculator down on smaller screens so it fits without horizontal scrolling.
+*/
+@media (max-width: 420px) {
+  .calculator {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator {
+    transform: scale(0.85);
+  }
 }
