@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="calculator" aria-label="Calculator">
+        <!-- Display -->
+        <div class="display-wrap">
+          <div class="display" id="display" aria-live="polite"></div>
+        </div>
+
+        <!-- Numbers -->
+        <button class="btn num" data-number="1" style="--x:14px; --y:117px;">1</button>
+        <button class="btn num" data-number="2" style="--x:100px; --y:117px;">2</button>
+        <button class="btn num" data-number="3" style="--x:186px; --y:117px;">3</button>
+
+        <button class="btn num" data-number="4" style="--x:17px; --y:177px;">4</button>
+        <button class="btn num" data-number="5" style="--x:100px; --y:177px;">5</button>
+        <button class="btn num" data-number="6" style="--x:186px; --y:177px;">6</button>
+
+        <button class="btn num" data-number="7" style="--x:21px; --y:237px;">7</button>
+        <button class="btn num" data-number="8" style="--x:98px; --y:237px;">8</button>
+        <button class="btn num" data-number="9" style="--x:186px; --y:237px;">9</button>
+
+        <button class="btn num" data-decimal="true" style="--x:21px; --y:297px;">.</button>
+        <button class="btn num" data-number="0" style="--x:100px; --y:297px;">0</button>
+
+        <!-- Backspace -->
+        <button class="btn num icon" id="backspaceBtn" style="--x:186px; --y:297px;" aria-label="Backspace">
+          <span class="backspace-icon" aria-hidden="true">⌫</span>
+        </button>
+
+        <!-- Operators -->
+        <button class="btn op" data-operator="×" style="--x:273px; --y:117px;">×</button>
+        <button class="btn op" data-operator="÷" style="--x:330px; --y:117px;">÷</button>
+
+        <button class="btn op" data-operator="+" style="--x:273px; --y:177px;">+</button>
+        <button class="btn op" data-operator="-" style="--x:330px; --y:177px;">-</button>
+
+        <button class="btn op small" data-operator="%" style="--x:273px; --y:237px;">%</button>
+        <button class="btn op small" data-operator="^" style="--x:330px; --y:237px;">^</button>
+
+        <!-- Clear / Equals -->
+        <button class="btn op small" id="clearBtn" style="--x:273px; --y:297px;">C</button>
+        <button class="btn eq" id="equalsBtn" style="--x:330px; --y:297px;">=</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

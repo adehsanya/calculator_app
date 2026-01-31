@@ -1,0 +1,111 @@
+/* Base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.calculator {
+  position: relative;
+  width: 400px;
+  height: 367px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #242530;
+}
+
+/* Display */
+.display-wrap {
+  position: absolute;
+  left: 25px;
+  top: 25px;
+  width: 350px;
+}
+
+.display {
+  height: 70px;
+  border-radius: 20px;
+  background: #3a3f77;
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 32px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+/* Buttons (shared) */
+.btn {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 65px;
+  height: 45px;
+  border: none;
+  border-radius: 35px;
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: scale(0.95); }
+
+/* Number buttons */
+.num {
+  background: #404258;
+  color: #fff;
+  font-size: 24px;
+}
+
+/* Icon button */
+.icon { padding: 0; }
+.backspace-icon {
+  font-size: 24px;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Operator buttons */
+.op {
+  width: 45px;
+  height: 45px;
+  border-radius: 999px;
+  background: #F49D1A;
+  color: #fff;
+  font-size: 32px;
+}
+
+.op.small { font-size: 24px; }
+
+/* Equals */
+.eq {
+  width: 45px;
+  height: 45px;
+  border-radius: 999px;
+  background: #b2b2b2;
+  color: #000;
+  font-size: 28px;
+}
